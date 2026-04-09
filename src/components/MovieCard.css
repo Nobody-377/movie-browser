@@ -1,0 +1,133 @@
+.movie-card {
+  background-color: var(--surface-color);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid var(--border-color);
+}
+
+.movie-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--accent-color);
+}
+
+.movie-poster-container {
+  position: relative;
+  width: 100%;
+  padding-top: 150%; /* 2:3 aspect ratio */
+  overflow: hidden;
+  background-color: var(--surface-hover);
+}
+
+.movie-poster {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.movie-card:hover .movie-poster {
+  transform: scale(1.05);
+}
+
+.movie-overlay {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: var(--accent-color);
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  backdrop-filter: blur(4px);
+  box-shadow: var(--shadow-sm);
+}
+
+.movie-info {
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.movie-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  line-height: 1.3;
+  color: var(--text-main);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.3s ease;
+}
+
+.movie-card:hover .movie-title {
+  color: var(--accent-color);
+}
+
+.movie-type {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  margin-top: auto;
+  align-self: flex-start;
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+  background-color: var(--surface-hover);
+  color: var(--text-muted);
+}
+
+.type-movie {
+  background-color: rgba(143, 160, 138, 0.15); /* Sage Green */
+  color: var(--accent-color);
+  border: 1px solid rgba(143, 160, 138, 0.3);
+}
+
+.type-series {
+  background-color: rgba(214, 199, 178, 0.15); /* Latte */
+  color: var(--accent-secondary);
+  border: 1px solid rgba(214, 199, 178, 0.3);
+}
+
+.type-episode {
+  background-color: rgba(168, 154, 138, 0.15); /* Taupe */
+  color: var(--accent-tertiary);
+  border: 1px solid rgba(168, 154, 138, 0.3);
+}
+
+.type-game {
+  background-color: rgba(244, 241, 234, 0.15); /* Ivory */
+  color: var(--accent-quaternary);
+  border: 1px solid rgba(244, 241, 234, 0.3);
+}
+
+[data-theme='light'] .type-movie {
+  background-color: rgba(143, 160, 138, 0.15); /* Sage Green */
+  border-color: rgba(143, 160, 138, 0.3);
+}
+[data-theme='light'] .type-series {
+  background-color: rgba(214, 199, 178, 0.25); /* Latte */
+  border-color: rgba(214, 199, 178, 0.5);
+}
+[data-theme='light'] .type-episode {
+  background-color: rgba(168, 154, 138, 0.15); /* Taupe */
+  border-color: rgba(168, 154, 138, 0.3);
+}
+[data-theme='light'] .type-game {
+  background-color: rgba(43, 40, 43, 0.1); /* Charcoal */
+  border-color: rgba(43, 40, 43, 0.2);
+}
